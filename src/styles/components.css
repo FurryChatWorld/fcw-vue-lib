@@ -1,0 +1,101 @@
+/* ── 库内置页面组件：SSO 跳转 / 回调 / 登出 ── */
+.fcw-state-page {
+  display: flex;
+  min-height: 60vh;
+  align-items: center;
+  justify-content: center;
+  padding: 96px 24px;
+  color: var(--accent-text, #92cae9);
+}
+
+.fcw-state-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  min-width: min(360px, 100%);
+  padding: 44px 48px;
+  text-align: center;
+  border: 1px solid var(--line, rgba(255, 255, 255, 0.12));
+  border-radius: var(--radius, 24px);
+  background: var(--surface, rgba(255, 255, 255, 0.04));
+}
+
+.fcw-state-text {
+  font-size: 0.95rem;
+  color: var(--ink-2, #808080);
+}
+
+.fcw-state-title {
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: var(--ink, #ffffff);
+}
+
+.fcw-state-note {
+  font-size: 0.82rem;
+  color: var(--ink-2, #808080);
+}
+
+.fcw-state-icon {
+  display: inline-flex;
+  width: 48px;
+  height: 48px;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 6px;
+  border-radius: 50%;
+  font-size: 1.4rem;
+  font-weight: 700;
+}
+
+.fcw-state-icon--success {
+  color: #67c23a;
+  background: rgba(103, 194, 58, 0.12);
+}
+
+.fcw-state-icon--failed {
+  color: #f56c6c;
+  background: rgba(245, 108, 108, 0.12);
+}
+
+.fcw-spinner {
+  width: 40px;
+  height: 40px;
+  border: 3px solid var(--line, rgba(255, 255, 255, 0.16));
+  border-top-color: var(--accent, #92cae9);
+  border-radius: 50%;
+  animation: fcw-spin 0.9s linear infinite;
+}
+
+.fcw-fade-enter-active,
+.fcw-fade-leave-active {
+  transition: opacity 0.35s ease;
+}
+
+.fcw-fade-enter-from,
+.fcw-fade-leave-to {
+  opacity: 0;
+}
+
+@keyframes fcw-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fcw-spinner {
+    animation-duration: 2s;
+  }
+}
+
+@media (max-width: 560px) {
+  .fcw-state-page {
+    padding: 72px 16px;
+  }
+
+  .fcw-state-card {
+    padding: 32px 24px;
+  }
+}

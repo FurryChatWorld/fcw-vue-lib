@@ -1,0 +1,73 @@
+/*
+ * FurCW 设计令牌
+ * 默认深色主题；在 <html> 上设置 data-theme="light" 切换浅色。
+ */
+:root {
+  /* 主题色：深蓝 / 浅蓝 / 灰 */
+  --accent: #92cae9;
+  --accent-light: #d8f7ff;
+  --accent-deep: #7cacc6;
+  --accent-soft: rgba(146, 202, 233, 0.14);
+  --accent-text: #92cae9;
+  --gray: #808080;
+
+  /* 文本与表面 */
+  --ink: #ffffff;
+  --ink-2: #808080;
+  --ink-3: rgba(255, 255, 255, 0.4);
+  --paper: #000000;
+  --surface: rgba(255, 255, 255, 0.04);
+  --surface-strong: rgba(255, 255, 255, 0.08);
+  --surface-soft: rgba(255, 255, 255, 0.03);
+  --line: rgba(255, 255, 255, 0.12);
+  --line-strong: rgba(255, 255, 255, 0.24);
+  --on-accent: #071722;
+  --eyebrow: rgba(216, 247, 255, 0.78);
+  --mask: rgba(0, 0, 0, 0.6);
+
+  /* 顶栏 / 玻璃 / 头像 */
+  --glass-bg: rgba(10, 12, 14, 0.82);
+  --glass-panel: rgba(10, 12, 14, 0.96);
+  --header-ink: #ffffff;
+  --header-ink-muted: rgba(255, 255, 255, 0.82);
+  --header-hover-border: rgba(255, 255, 255, 0.5);
+  --header-line: rgba(255, 255, 255, 0.12);
+  --overlay-glass: rgba(8, 12, 16, 0.72);
+  --profile-glass: rgba(10, 14, 18, 0.55);
+  --profile-glass-border: rgba(255, 255, 255, 0.15);
+
+  /* 布局 */
+  --radius: 24px;
+  --radius-control: 12px;
+  --max: 1290px;
+
+  color-scheme: dark;
+}
+
+:root[data-theme='light'] {
+  --ink: #1a1a1a;
+  --ink-2: #808080;
+  --ink-3: rgba(0, 0, 0, 0.4);
+  --paper: #ffffff;
+  --surface: rgba(0, 0, 0, 0.03);
+  --surface-strong: rgba(0, 0, 0, 0.06);
+  --surface-soft: rgba(0, 0, 0, 0.02);
+  --line: rgba(0, 0, 0, 0.12);
+  --line-strong: rgba(0, 0, 0, 0.2);
+  --accent-soft: rgba(146, 202, 233, 0.22);
+  --accent-text: #4f88a8;
+  --eyebrow: #808080;
+  --mask: rgba(255, 255, 255, 0.7);
+
+  --glass-bg: rgba(255, 255, 255, 0.82);
+  --glass-panel: rgba(255, 255, 255, 0.96);
+  --header-ink: #1a1a1a;
+  --header-ink-muted: rgba(0, 0, 0, 0.7);
+  --header-hover-border: rgba(0, 0, 0, 0.3);
+  --header-line: rgba(0, 0, 0, 0.1);
+  --overlay-glass: rgba(255, 255, 255, 0.75);
+  --profile-glass: rgba(255, 255, 255, 0.62);
+  --profile-glass-border: rgba(0, 0, 0, 0.08);
+
+  color-scheme: light;
+}

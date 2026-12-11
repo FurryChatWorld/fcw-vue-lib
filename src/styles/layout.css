@@ -1,0 +1,100 @@
+/* 应用外壳 */
+.app-container {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  margin: 0 auto;
+}
+
+.app-content {
+  flex: 1 1 auto;
+  width: 100%;
+  background: var(--paper);
+}
+
+/* 通用页面容器（预留固定顶栏高度） */
+.page-container {
+  width: 100%;
+  max-width: var(--max);
+  margin: 0 auto;
+  padding: 144px 24px 120px;
+}
+
+/* 区块头部：眉题 + 大标题 + 说明 */
+.page-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 24px;
+  margin-bottom: 44px;
+}
+
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: var(--eyebrow);
+  margin-bottom: 12px;
+}
+
+.eyebrow::before {
+  content: '';
+  width: 32px;
+  height: 2px;
+  background: var(--accent);
+  box-shadow: 0 0 12px rgba(146, 202, 233, 0.6);
+}
+
+.page-head h1 {
+  font-size: clamp(2rem, 4vw, 3rem);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+  color: var(--ink);
+}
+
+.page-desc {
+  color: var(--gray);
+  font-size: 0.9rem;
+  line-height: 1.9;
+  max-width: 560px;
+}
+
+/* 详情页区块标题 */
+.section-title {
+  font-size: 1.05rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+  margin-bottom: 14px;
+}
+
+/* 通用卡片：表面 + 细线（不使用 hover 效果） */
+.line-card {
+  border-color: var(--line);
+  transition: border-color 0.25s, transform 0.25s, box-shadow 0.25s;
+}
+
+@media (max-width: 800px) {
+  .page-container {
+    padding: 104px 16px 80px;
+  }
+
+  .page-head {
+    flex-direction: column;
+    align-items: flex-start;
+    margin-bottom: 32px;
+  }
+
+  .page-head h1 {
+    font-size: 1.9rem;
+  }
+
+  .eyebrow::before {
+    width: 22px;
+  }
+}
