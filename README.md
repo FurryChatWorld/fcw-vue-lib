@@ -10,7 +10,7 @@ FurCW 前端通用能力库，从 [Template-Frontend](../Template-Frontend) 中�
 - Cookie、日期、盐、邮箱、富文本净化等工具函数
 - Design Token、Element Plus 主题、基础布局与状态页样式
 
-> 当前版本为 `0.1.0`，以私有包形式发布在 GitHub Packages。仓库内自带可运行的 demo/playground。
+> 当前版本为 `0.2.1`，以私有包形式发布在 GitHub Packages。仓库内自带可运行的 demo/playground。
 
 ## 环境要求
 
@@ -565,7 +565,7 @@ dist/
 
 ## 发布到 GitHub Packages
 
-包版本为 `0.1.0`，`publishConfig` 已指向 GitHub Packages：
+包版本为 `0.2.1`，`publishConfig` 已指向 GitHub Packages：
 
 ```json
 {
