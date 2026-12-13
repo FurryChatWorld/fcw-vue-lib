@@ -70,6 +70,14 @@ function createExpiringApi() {
 }
 
 describe('http client', () => {
+  it('uses an 8 second timeout by default', () => {
+    const fcw = createFcwLib()
+
+    expect(fcw.options.requestTimeout).toBe(8_000)
+    expect(fcw.http.instance.defaults.timeout).toBe(8_000)
+    expect(fcw.publicHttp.instance.defaults.timeout).toBe(8_000)
+  })
+
   it('refreshes once and replays concurrent 401 requests', async () => {
     const api = createExpiringApi()
     const fcw = createFcwLib({

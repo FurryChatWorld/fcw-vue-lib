@@ -11,11 +11,11 @@ export default defineConfig({
   resolve: {
     alias: [
       {
-        find: 'fcw-vue-lib/styles.css',
+        find: '@furrychatworld/fcw-vue-lib/styles.css',
         replacement: fileURLToPath(new URL('../src/styles/index.css', import.meta.url)),
       },
       {
-        find: /^fcw-vue-lib$/,
+        find: /^@furrychatworld\/fcw-vue-lib$/,
         replacement: fileURLToPath(new URL('../src/index.ts', import.meta.url)),
       },
     ],

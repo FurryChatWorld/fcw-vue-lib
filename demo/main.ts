@@ -1,11 +1,11 @@
-import { createFcwPlugin } from 'fcw-vue-lib'
+import { createFcwPlugin } from '@furrychatworld/fcw-vue-lib'
 import { createApp } from 'vue'
 
 import App from './App.vue'
 import router from './router'
 import { toast } from './toast'
 
-import 'fcw-vue-lib/styles.css'
+import '@furrychatworld/fcw-vue-lib/styles.css'
 import './styles.css'
 
 const fcw = createFcwPlugin({

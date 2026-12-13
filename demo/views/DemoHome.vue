@@ -167,7 +167,7 @@ import {
   useFcw,
   validateEmail,
   type FcwUserProfile,
-} from 'fcw-vue-lib'
+} from '@furrychatworld/fcw-vue-lib'
 import { computed, onMounted, ref, watch } from 'vue'
 import { RouterLink } from 'vue-router'
 

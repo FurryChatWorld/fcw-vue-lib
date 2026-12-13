@@ -49,7 +49,7 @@
 </template>
 
 <script setup lang="ts">
-import { useTheme } from 'fcw-vue-lib'
+import { useTheme } from '@furrychatworld/fcw-vue-lib'
 import { RouterLink, RouterView } from 'vue-router'
 
 import { toasts } from './toast'

@@ -1,4 +1,4 @@
-# fcw-vue-lib
+# @furrychatworld/fcw-vue-lib
 
 FurCW 前端通用能力库，从 [Template-Frontend](../Template-Frontend) 中抽取：
 
@@ -10,7 +10,7 @@ FurCW 前端通用能力库，从 [Template-Frontend](../Template-Frontend) 中�
 - Cookie、日期、盐、邮箱、富文本净化等工具函数
 - Design Token、Element Plus 主题、基础布局与状态页样式
 
-> 当前版本为 `0.1.0`，尚未发布到 npm。仓库内自带可运行的 demo/playground。
+> 当前版本为 `0.1.0`，以私有包形式发布在 GitHub Packages。仓库内自带可运行的 demo/playground。
 
 ## 环境要求
 
@@ -22,13 +22,22 @@ FurCW 前端通用能力库，从 [Template-Frontend](../Template-Frontend) 中�
 
 ## 安装
 
-发布到 npm 后：
+包名为 `@furrychatworld/fcw-vue-lib`，发布在 GitHub Packages 的私有 registry。使用前先在项目根目录创建 `.npmrc`：
+
+```ini
+@furrychatworld:registry=https://npm.pkg.github.com
+//npm.pkg.github.com/:_authToken=${GITHUB_TOKEN}
+```
+
+`GITHUB_TOKEN` 需要是一个有 `read:packages` 权限的 GitHub Personal Access Token (classic)；在 GitHub Actions 中可以直接使用 `${{ secrets.GITHUB_TOKEN }}`。
 
 ```bash
-npm install fcw-vue-lib
+npm install @furrychatworld/fcw-vue-lib
 # 需要上传 COS 时再安装
 npm install cos-js-sdk-v5
 ```
+
+> GitHub Packages 的 npm registry 只支持小写、带 scope 的包名，因此包名是 `@furrychatworld/fcw-vue-lib`。
 
 发布前从本仓库安装：
 
@@ -49,8 +58,8 @@ npm install git+ssh://git@github.com:FurryChatWorld/fcw-vue-lib.git
 ```ts
 // main.ts
 import { createApp } from 'vue'
-import { createFcwPlugin } from 'fcw-vue-lib'
-import 'fcw-vue-lib/styles.css'
+import { createFcwPlugin } from '@furrychatworld/fcw-vue-lib'
+import '@furrychatworld/fcw-vue-lib/styles.css'
 
 import App from './App.vue'
 import router from './router'
@@ -82,7 +91,7 @@ app.mount('#app')
 不使用插件时也可以手动初始化：
 
 ```ts
-import { configureFcw } from 'fcw-vue-lib'
+import { configureFcw } from '@furrychatworld/fcw-vue-lib'
 
 configureFcw({ apiBaseUrl: '', ssoBaseUrl: 'https://sso.example.com' })
 ```
@@ -90,7 +99,7 @@ configureFcw({ apiBaseUrl: '', ssoBaseUrl: 'https://sso.example.com' })
 ### 2. 注册认证页面路由
 
 ```ts
-import { createFcwAuthRoutes } from 'fcw-vue-lib'
+import { createFcwAuthRoutes } from '@furrychatworld/fcw-vue-lib'
 import { createRouter, createWebHistory } from 'vue-router'
 
 const router = createRouter({
@@ -127,7 +136,7 @@ createFcwAuthRoutes({
 
 ```vue
 <script setup lang="ts">
-import { useSsoLogin } from 'fcw-vue-lib'
+import { useSsoLogin } from '@furrychatworld/fcw-vue-lib'
 
 const { pending, error, login } = useSsoLogin()
 </script>
@@ -141,7 +150,7 @@ const { pending, error, login } = useSsoLogin()
 底层函数：
 
 ```ts
-import { buildSsoUrl, redirectToSso } from 'fcw-vue-lib'
+import { buildSsoUrl, redirectToSso } from '@furrychatworld/fcw-vue-lib'
 
 // 只拼接地址
 const url = buildSsoUrl({
@@ -182,7 +191,7 @@ ${ssoBaseUrl}${ssoLoginPath}?sid=${sid}
 | --- | --- | --- |
 | `apiBaseUrl` | `''` | 后端 API 地址，同域部署留空 |
 | `ssoBaseUrl` | `''` | SSO 服务地址，如 `https://sso.example.com` |
-| `requestTimeout` | `15000` | Axios 超时，毫秒 |
+| `requestTimeout` | `8000` | Axios 超时，毫秒 |
 | `withCredentials` | `true` | 是否携带 Cookie |
 | `requestConfig` | `{}` | 透传给 Axios 的额外配置 |
 | `navigate` | `window.location.assign` | 页面跳转实现，便于测试或接入 router |
@@ -256,7 +265,7 @@ ${ssoBaseUrl}${ssoLoginPath}?sid=${sid}
 | `fcw.publicHttp` | 是 | 否 | 刷新、登出、COS 等不能再次触发刷新的请求 |
 
 ```ts
-import { useFcw } from 'fcw-vue-lib'
+import { useFcw } from '@furrychatworld/fcw-vue-lib'
 
 const { http } = useFcw()
 
@@ -270,7 +279,7 @@ await http.post('/api/v1/items', { name: 'demo' })
 响应拦截器会直接返回 `response.data`。如果后端使用 `{ data: ... }` 包装，可自行解包：
 
 ```ts
-import { unwrapData } from 'fcw-vue-lib'
+import { unwrapData } from '@furrychatworld/fcw-vue-lib'
 
 const body = await http.get('/api/v1/items')
 const list = unwrapData<Item[]>(body)
@@ -300,7 +309,7 @@ await http.get('/api/v1/user/account/auth/me', { skipAuthRefresh: true })
 ### 错误对象
 
 ```ts
-import { getErrorMessage, isFcwRequestError } from 'fcw-vue-lib'
+import { getErrorMessage, isFcwRequestError } from '@furrychatworld/fcw-vue-lib'
 
 try {
   await http.get('/api/v1/items')
@@ -408,7 +417,7 @@ import {
   getRegionPath,
   flattenRegions,
   isProvince,
-} from 'fcw-vue-lib'
+} from '@furrychatworld/fcw-vue-lib'
 
 getRegionLabel('330100') // 杭州市
 getRegionPath('330100').map((item) => item.label) // ['浙江省', '杭州市']
@@ -423,7 +432,7 @@ flattenRegions().length // 含省、市两级的扁平列表
 ### Cookie
 
 ```ts
-import { createCookieStore, getCookie, setCookie, deleteCookie } from 'fcw-vue-lib'
+import { createCookieStore, getCookie, setCookie, deleteCookie } from '@furrychatworld/fcw-vue-lib'
 
 const cookies = createCookieStore({ prefix: 'furcw', days: 7 })
 cookies.set('access_token', 'token')
@@ -447,7 +456,7 @@ import {
   toHex,
   validateEmail,
   sanitizeHtml,
-} from 'fcw-vue-lib'
+} from '@furrychatworld/fcw-vue-lib'
 
 generateSalt(16) // 16 位十六进制随机盐
 validateEmail('hello@furcw.com') // [true, '']
@@ -472,7 +481,7 @@ set('light')
 非组件场景：
 
 ```ts
-import { getTheme, initTheme, setTheme, toggleTheme, createThemeManager } from 'fcw-vue-lib'
+import { getTheme, initTheme, setTheme, toggleTheme, createThemeManager } from '@furrychatworld/fcw-vue-lib'
 
 initTheme()
 setTheme('light')
@@ -485,7 +494,7 @@ getTheme()
 ## 样式
 
 ```ts
-import 'fcw-vue-lib/styles.css'
+import '@furrychatworld/fcw-vue-lib/styles.css'
 ```
 
 样式包含五部分：
@@ -554,20 +563,35 @@ dist/
 
 `vue`、`vue-router` 为 peerDependency；`axios`、`dompurify` 为运行时依赖；`cos-js-sdk-v5` 为可选 peer。
 
-## 发布
+## 发布到 GitHub Packages
 
-包已配置好发布能力，但默认不会自动发布：
+包版本为 `0.1.0`，`publishConfig` 已指向 GitHub Packages：
+
+```json
+{
+  "publishConfig": {
+    "access": "restricted",
+    "registry": "https://npm.pkg.github.com"
+  }
+}
+```
+
+仓库根目录的 `.npmrc` 已配置 scope 映射。本地发布需要 PAT（classic，具备 `write:packages`）并写入认证信息：
 
 ```bash
 npm run build
 npm publish --dry-run   # 先检查包内容
-npm publish             # 正式发布
+npm publish             # 发布到 GitHub Packages
 ```
 
-- `files` 只包含 `dist` 与 `README.md`
-- `publishConfig.access` 为 `public`
-- `.github/workflows/publish.yml` 支持手动触发，默认 `dry_run=true`
-- 正式发布需要在仓库 Secrets 中配置 `NPM_TOKEN`
+推荐使用 `.github/workflows/publish.yml` 手动发布：
+
+- 使用 `GITHUB_TOKEN` 认证，无需额外配置 `NPM_TOKEN`
+- 需要 `packages: write` 权限
+- 默认 `dry_run=true`，确认无误后将 `dry_run` 设为 `false`
+- 发布后包页面：`https://github.com/FurryChatWorld/fcw-vue-lib/pkgs/npm/fcw-vue-lib`
+
+`files` 只包含 `dist` 与 `README.md`，版本号与 `package.json` 保持一致。
 
 ## 从 Template-Frontend 迁移
 
@@ -586,7 +610,7 @@ npm publish             # 正式发布
 | `src/views/toSSO.vue` | `SsoRedirect` 或 `createFcwAuthRoutes()` |
 | `src/views/account/callback.vue` | `AuthCallback` |
 | `src/views/logout.vue` | `LogoutPage` |
-| `src/styles/global.css` | `fcw-vue-lib/styles.css` 与 CSS 变量 |
+| `src/styles/global.css` | `@furrychatworld/fcw-vue-lib/styles.css` 与 CSS 变量 |
 | `src/main.ts` 中的 `globalConfig` / `initTheme` | `createFcwPlugin({ ... })` |
 
 迁移时把 `import.meta.env` 的读取留在应用入口，库不依赖应用构建环境。

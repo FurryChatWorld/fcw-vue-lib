@@ -6,8 +6,8 @@
     "noUncheckedIndexedAccess": true,
     "paths": {
       "@/*": ["./src/*"],
-      "fcw-vue-lib": ["./src/index.ts"],
-      "fcw-vue-lib/styles.css": ["./src/styles/index.css"]
+      "@furrychatworld/fcw-vue-lib": ["./src/index.ts"],
+      "@furrychatworld/fcw-vue-lib/styles.css": ["./src/styles/index.css"]
     },
     "tsBuildInfoFile": "./node_modules/.tmp/tsconfig.app.tsbuildinfo"
   }

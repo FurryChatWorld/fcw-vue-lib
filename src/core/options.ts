@@ -26,7 +26,7 @@ export interface FcwLibOptions {
   /** 写入 Cookie 的 path，默认 / */
   cookiePath?: string
 
-  /** Axios 请求超时（毫秒），默认 15000 */
+  /** Axios 请求超时（毫秒），默认 8000 */
   requestTimeout?: number
   /** 是否携带凭证，默认 true */
   withCredentials?: boolean
@@ -142,7 +142,7 @@ const DEFAULTS: Omit<ResolvedFcwOptions, 'onAuthExpired' | 'onError' | 'navigate
   cookieDays: 7,
   cookiePath: '/',
 
-  requestTimeout: 15_000,
+  requestTimeout: 8_000,
   withCredentials: true,
   requestConfig: {},
 

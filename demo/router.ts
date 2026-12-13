@@ -1,4 +1,4 @@
-import { createFcwAuthRoutes } from 'fcw-vue-lib'
+import { createFcwAuthRoutes } from '@furrychatworld/fcw-vue-lib'
 import { createRouter, createWebHistory, type RouteRecordRaw } from 'vue-router'
 
 import DemoHome from './views/DemoHome.vue'

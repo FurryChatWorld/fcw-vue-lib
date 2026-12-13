@@ -32,7 +32,7 @@
 </template>
 
 <script setup lang="ts">
-import { useFcw } from 'fcw-vue-lib'
+import { useFcw } from '@furrychatworld/fcw-vue-lib'
 import { computed } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 
