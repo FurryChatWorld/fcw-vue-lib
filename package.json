@@ -1,6 +1,6 @@
 {
   "name": "@furrychatworld/fcw-vue-lib",
-  "version": "0.2.1",
+  "version": "0.2.2",
   "description": "FurCW Vue 通用能力库：SSO 登录、Axios 请求封装、Token 轮换、COS 直传、地区码、工具函数与基础样式",
   "type": "module",
   "license": "MIT",
