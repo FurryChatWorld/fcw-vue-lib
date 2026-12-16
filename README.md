@@ -619,4 +619,4 @@ npm publish             # 发布到 GitHub Packages
 
 - `cos-js-sdk-v5` 作为 devDependency 时，`npm audit` 仍可能报告其传递依赖 `fast-xml-parser` 的低 / 中危问题（已在 `overrides` 中升级到 4.5.7）；生产消费者不安装该包，`npm audit --omit=dev` 为 0。
 - 库按 ESM 输出，不提供 CJS 构建。
-- 包当前为私有项目使用，`license` 为 `UNLICENSED`。
+- 本项目使用 [MIT License](./LICENSE)。
